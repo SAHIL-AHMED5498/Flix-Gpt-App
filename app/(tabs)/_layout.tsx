@@ -1,33 +1,85 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { icons } from "@/constants/icons";
+import { images } from "@/constants/images";
+import { Tabs } from "expo-router";
+import { Image, ImageBackground, Text, View } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+export default function Layout() {
+  const renderIcon = (icon: any, focused: boolean,label:String) => (
+    <View className="h-20 w-32 rounded  items-center justify-center  relative">
+      {focused && (
+        <ImageBackground
+          source={images.highlight}
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+          className="absolute  inset-0 w-full h-full rounded-full"
+          resizeMode="cover"
+        />
+      )}
+      <View className="flex-row items-center justify-center gap-1 flex-nowrap ">
+        <Image
+        source={icon}
+        style={{ tintColor:(focused)? 'black':"#AB8BFF" }} 
+        className="w-7 h-7 "
+         
+        
+      />
+      {focused&&<Text className="text-sm text-slate-600">{label}</Text>}
+      </View>
+      
+    </View>
+  );
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarShowLabel: false,
+
+       tabBarItemStyle:{
+        width:"100%",
+        height:"100%",
+        justifyContent:"center",
+        alignItems:"center",
+        marginTop:5
+
+       },
+       tabBarStyle:{
+        backgroundColor:"#0f0D23",
+        borderRadius:50,
+        marginHorizontal:20,
+        marginBottom:28,
+        height:52,
+        position:"absolute",
+        overflow:"hidden",
+        borderWidth:0,
+        
+        
+
+       }
+      }}
+      
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ focused }) => renderIcon(icons.home, focused,"Home"),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="save"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          tabBarIcon: ({ focused }) => renderIcon(icons.save, focused,"Save"),
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{
+          tabBarIcon: ({ focused }) => renderIcon(icons.search, focused,"Search"),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          tabBarIcon: ({ focused }) => renderIcon(icons.person, focused,"Profile"),
         }}
       />
     </Tabs>
