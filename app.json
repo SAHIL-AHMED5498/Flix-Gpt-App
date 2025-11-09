@@ -20,7 +20,10 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.sahil5498.FlixGpt"
+      "package": "com.sahil5498.FlixGpt",
+      "experimental": {
+        "newArchEnabled": false
+      }
     },
     "web": {
       "output": "static",
@@ -39,7 +42,8 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
