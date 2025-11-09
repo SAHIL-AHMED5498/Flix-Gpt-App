@@ -6,10 +6,11 @@ import { icons } from "@/constants/icons";
 
 import useFetch from "@/services/usefetch";
 import { fetchMovies } from "@/services/api";
-//import { updateSearchCount } from "@/services/appwrite";
+
 
 import SearchBar from "@/components/SearchBar";
 import MovieDisplayCard from "@/components/MovieCard";
+import { updateSearchCount } from "@/services/appwrite";
 
 const Search = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -32,10 +33,11 @@ const Search = () => {
       if (searchQuery.trim()) {
         await loadMovies();
 
-        // Call updateSearchCount only if there are results
-        // if (movies?.length! > 0 && movies?.[0]) {
-        //   await updateSearchCount(searchQuery, movies[0]);
-        // }
+       // Call updateSearchCount only if there are results
+        if (movies?.length! > 0 && movies?.[0]) {
+          console.log("updating count")
+          await updateSearchCount(searchQuery, movies[0]);
+        }
       } else {
         reset();
       }
@@ -43,6 +45,8 @@ const Search = () => {
 
     return () => clearTimeout(timeoutId);
   }, [searchQuery]);
+
+
 
   return (
     <View className="flex-1 bg-primary">

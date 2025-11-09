@@ -9,9 +9,9 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
     try {
       setLoading(true);
       setError(null);
-      console.log("entering fetch function")
+    
       const result = await fetchFunction();
-      console.log("result -"+result)
+     
       setData(result);
     } catch (err) {
       setError(
@@ -30,7 +30,7 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
 
   useEffect(() => {
     if (autoFetch) {
-      console.log("fetching-useeffect")
+     
       fetchData();
     }
   }, []);
